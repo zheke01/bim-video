@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders the full film twice (captioned + captions-free), encodes both masters, writes the .srt and MANIFEST.sha256.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import ffmpeg from 'ffmpeg-static';
@@ -11,7 +11,8 @@ const copy = JSON.parse(fs.readFileSync('copy/locked-copy.json', 'utf8'));
 const last = timeline.duration_frames - 1, fps = timeline.fps;
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, { stdio: 'inherit', env: { ...process.env, ...env } });
 
-for (const [dir, captions] of [['out/frames/captioned', '1'], ['out/frames/clean', '0']]) {
+// SKIP_RENDER=1 re-runs encode/verify/srt/manifest on existing frames.
+for (const [dir, captions] of process.env.SKIP_RENDER === '1' ? [] : [['out/frames/captioned', '1'], ['out/frames/clean', '0']]) {
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(`render ${dir}`);
   run('node', ['render.mjs', '--frames', `0-${last}`, '--out', dir], { CAPTIONS: captions });
@@ -26,7 +27,7 @@ encode('out/frames/clean', 'out/writ-demo-clean.mp4');
 
 // frame count from a full decode, not from duration arithmetic (ffmpeg-static ships no ffprobe)
 for (const f of ['out/writ-demo-captioned.mp4', 'out/writ-demo-clean.mp4']) {
-  const log = execFileSync(ffmpeg, ['-i', f, '-map', '0:v', '-f', 'null', '-'], { stdio: ['ignore', 'ignore', 'pipe'] }).toString();
+  const log = spawnSync(ffmpeg, ['-i', f, '-map', '0:v', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; // ffmpeg reports on stderr
   const frames = Number([...log.matchAll(/frame=\s*(\d+)/g)].pop()?.[1]);
   const size = /, (\d+)x(\d+)/.exec(log);
   console.log(`${f}: ${frames} frames, ${size[1]}x${size[2]}`);
