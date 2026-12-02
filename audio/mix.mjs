@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Mixes narration (one wav per line, .tmp/vo/<i>.wav) over the sfx track, ducking sfx under the voice, -16 LUFS / -1 dBTP,
+// Mixes narration (one wav per line, audio/vo/<i>.wav) over the sfx track, ducking sfx under the voice, -16 LUFS / -1 dBTP,
 // and muxes it onto both masters. Usage: node audio/mix.mjs
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import ffmpeg from 'ffmpeg-static';
 
 const vo = JSON.parse(fs.readFileSync('audio/narration.json', 'utf8'));
-const OFFSET = { b3: 90, b7: 60, b8: 30 }; // frames after the beat starts, so key words land on their picture event
+const OFFSET = { b1: 60, b3: 90, b7: 60, b8: 30, b9: 30 }; // frames after the beat starts, so key words land on their picture event
 const inputs = ['-i', 'out/sfx.wav'], parts = [];
 vo.lines.forEach((l, i) => {
-  inputs.push('-i', `.tmp/vo/${i}.wav`);
+  inputs.push('-i', `audio/vo/${i}.wav`);
   const ms = Math.round(((l.in + (OFFSET[l.beat] ?? 9)) / 30) * 1000);
   parts.push(`[${i + 1}:a]aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[v${i}]`);
 });

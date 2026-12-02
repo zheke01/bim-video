@@ -28,6 +28,22 @@ function whoosh(f0, f1, gain = 0.18, rising = true, pan = 0) {
     add(s + i, gain * lp * Math.sin(Math.PI * t) ** 1.5 * 3, pan * (t * 2 - 1));
   }
 }
+function whip(B, gain = 0.2) { // bright noise swept up then down across the 14-frame window centred on a beat boundary
+  const s = at(B - 7), len = at(B + 7) - s;
+  let lp = 0;
+  for (let i = 0; i < len; i++) {
+    const t = i / len, cut = 0.15 + 0.6 * Math.sin(Math.PI * t), n = rnd() * 2 - 1;
+    lp += cut * (n - lp);
+    add(s + i, gain * (n - lp) * Math.sin(Math.PI * t) ** 1.2 * 2.2, 0.5 * (t * 2 - 1)); // highpassed: bright
+  }
+}
+function swell(f0, f1, gain = 0.12) { // the title glow: a warm tone stack rising into the hit
+  const s = at(f0), len = at(f1) - s;
+  for (let i = 0; i < len; i++) {
+    const t = i / len, tt = i / SR, e = t * t * (1 - 0.15 * t);
+    add(s + i, gain * e * (Math.sin(2 * Math.PI * 220 * (1 + 0.5 * t) * tt) + 0.5 * Math.sin(2 * Math.PI * 330 * (1 + 0.5 * t) * tt) + 0.3 * Math.sin(2 * Math.PI * 440 * tt)));
+  }
+}
 function thud(f, gain = 0.6) { // the seal landing
   const s = at(f);
   let ph = 0;
@@ -67,39 +83,36 @@ function bed() {
 }
 
 bed();
-// b1
-click(0, 600, 0.3); thud(1, 0.35); click(30, 1400); click(36, 1500);
-[90, 114, 138, 162, 186].forEach((f, i) => click(f, 1500 + i * 180, 0.22, 0.4));
+// whips: one at every beat boundary, 14 frames centred on the cut
+[240, 600, 1140, 1500, 1950, 2340, 2700, 3000].forEach((B) => whip(B));
+// b1: title glow swell into a low hit, then the problem lands
+swell(0, 16, 0.14); thud(16, 0.5); chime(18, 0.1, 440);
+click(70, 1500); click(76, 1400);
+[116, 128, 140, 152, 164].forEach((f, i) => click(f, 1500 + i * 180, 0.22, 0.4));
 // b2
-whoosh(236, 252, 0.2);
 for (let f = 246; f < 344; f += 2) tick(f, 0.05);
 click(352, 1300); whoosh(356, 376, 0.1);
-[404, 428, 452, 476, 500].forEach((f, i) => click(f, 1500 + i * 180, 0.22));
+[395, 417, 439, 461, 483].forEach((f, i) => click(f, 1500 + i * 180, 0.22));
 whoosh(512, 555, 0.22, false); thud(555, 0.7);
 for (let f = 556; f < 594; f += 2) tick(f, 0.035);
 // b3
-whoosh(592, 608, 0.2);
 for (let i = 0; i < 12; i++) click(606 + i * 8, 2600, 0.08, -0.4);
 [[640, 680], [750, 790]].forEach(([s, a]) => { whoosh(s, a + 10, 0.2, true, 0.6); chime(a); });
 for (let f = 720; f < 1080; f += 30) click(f, 1800, 0.06, -0.3);
 glitch(900, 906); click(930, 700, 0.15);
 // b4
-whoosh(1132, 1148, 0.2);
 for (let f = 1150; f < 1348; f += 2) tick(f, 0.035);
 chime(1378, 0.18, 660); chime(1384, 0.12, 990);
 // b5 – b7: same denial sound every time; the repetition is the argument
-whoosh(1500, 1580, 0.15);
 [[1700, 1756], [2030, 2086], [2500, 2556]].forEach(([s, d]) => { whoosh(s, d, 0.18, true, 0.5); knock(d); });
-whoosh(1940, 1960, 0.15);
 // b7 revoke
 chime(2380, 0.12, 440); whoosh(2380, 2440, 0.14); click(2440, 500, 0.25);
 // b8
-whoosh(2690, 2760, 0.15);
-for (let i = 0; i < 6; i++) click(2714 + i * 10, 1200 + i * 120, 0.18);
+for (let i = 0; i < 6; i++) click(2730 + i * 8, 1200 + i * 120, 0.18);
 chime(2776, 0.15);
 glitch(2840, 2846, 0.18); knock(2880, 0.6);
 // b9
-whoosh(2990, 3010, 0.2); thud(3006, 0.4); chime(3010, 0.14, 523);
+swell(3000, 3016, 0.14); thud(3016, 0.45); chime(3018, 0.12, 523);
 [3036, 3070, 3110, 3150, 3190, 3230].forEach((f) => click(f, 1700, 0.12));
 
 // write 16-bit stereo WAV with a peak limiter

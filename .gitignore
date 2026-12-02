@@ -3,3 +3,4 @@ out/frames/
 out/probes/
 .tmp/
 .DS_Store
+out/*.wav
