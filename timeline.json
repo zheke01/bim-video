@@ -6,7 +6,7 @@
   "seed": 20261202,
   "aspect": "16:9",
   "beats": [
-    { "id": "b1", "in": 0, "out": 240, "kind": "motion", "motion": "b1", "captions": ["cap_b1_1"], "note": "problem: coarse scope sits still, the mandate assembles" },
+    { "id": "b1", "in": 0, "out": 240, "kind": "motion", "motion": "b1", "caption_delay": 54, "captions": ["cap_b1_1"], "note": "problem: coarse scope sits still, the mandate assembles" },
     { "id": "b2", "in": 240, "out": 600, "kind": "motion", "motion": "b2", "captions": ["cap_b2_1", "cap_b2_2"], "note": "intent typed, Claude compiles, user key signs" },
     { "id": "b3", "in": 600, "out": 1140, "kind": "motion", "motion": "b3", "captions": ["cap_b3_1", "cap_b3_2"], "note": "agent works 12 tickets; two real allows go green" },
     { "id": "b4", "in": 1140, "out": 1500, "kind": "motion", "motion": "b4", "captions": ["cap_b4_1"], "note": "real signature base string of an allowed call" },
