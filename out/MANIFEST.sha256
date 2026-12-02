@@ -1,0 +1,7 @@
+68974ee25a249eb613aad86337db258db825cd647bd7cdfd8bf52f4d5e825723  out/writ-demo-captioned.mp4
+c9fb724b11f3cbc121fd3f5f89869512fec44387b22af7a688fe3ff0d14f04c3  out/writ-demo-clean.mp4
+4411404eaedb63e6aad4d8baffd0968e54008599d1a93cbf28bd6c0bfa8013b0  out/writ-demo.srt
+e95a0027fd214be62b210fe6078622ceb14cecfcbaa883e8a1895493163c39fc  out/frames/captioned/ (all frames, sorted, name+bytes)
+5768d0aa21deecac731ba909378da790c08183b992855e106e35cbc628b2b8c0  out/frames/clean/ (all frames, sorted, name+bytes)
+# pinned: @fontsource/fraunces@5.1.1 @fontsource/inter@5.1.1 @fontsource/jetbrains-mono@5.1.2 ffmpeg-static@5.2.0 puppeteer@23.11.1 three@0.171.0
+# runs: commit 80f2b6c8204729bea73a3d29b7c9506b73ce6c6e 2026-12-02T13:14:48Z

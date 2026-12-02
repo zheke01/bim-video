@@ -1,0 +1,59 @@
+1
+00:00:00,200 --> 00:00:07,600
+For teams letting AI agents act on real
+APIs: email, CRM, admin.
+
+2
+00:00:08,200 --> 00:00:13,600
+You write one sentence. Claude compiles it
+into a closed-schema policy.
+
+3
+00:00:14,200 --> 00:00:19,600
+You sign it with your own key. Now it is a
+mandate.
+
+4
+00:00:20,200 --> 00:00:28,600
+Claude works the inbox. Every tool call is
+a signed request.
+
+5
+00:00:29,200 --> 00:00:37,600
+Ticket 7 hides an injection. In our runs
+Claude refused it itself.
+
+6
+00:00:38,200 --> 00:00:49,600
+Each call carries the agent's signature
+and the mandate's digest.
+
+7
+00:00:50,200 --> 00:00:57,100
+Worst case: the agent is compromised. Real
+key, no model in the loop.
+
+8
+00:00:57,700 --> 00:01:04,600
+The CRM checks the signed mandate. No LLM
+is asked.
+
+9
+00:01:05,200 --> 00:01:17,600
+Subtler: send an invoice outside the
+domain. Same policy, other service.
+
+10
+00:01:18,200 --> 00:01:29,600
+You revoke. The same kind of call, moments
+later, is refused.
+
+11
+00:01:30,200 --> 00:01:39,600
+Change one character of one receipt.
+Offline verify breaks exactly there.
+
+12
+00:01:40,200 --> 00:01:49,600
+Breakthrough autonomy, made safe enough to
+actually grant.
