@@ -21,6 +21,11 @@
   "revoke_label": "revoke · signed by user key",
   "verify_label": "offline · no server running",
   "tamper_label": "one character changed",
+  "title_sub": "signed mandates for ai agents",
+  "status_compile": "compiling policy…",
+  "status_sign": "signing…",
+  "status_agent": "agent running…",
+  "status_verify": "verifying offline…",
   "close_title": "writ",
   "close_lines": [
     "Signed mandates for AI agents.",
