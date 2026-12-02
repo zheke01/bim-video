@@ -1,0 +1,79 @@
+[
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:vHrLZrkq6m95mYBTObIoZITzBRdJW9u8rjhCNWMmS70=:",
+    "decision": "allow",
+    "reason": "ok",
+    "service": "email",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "ts": "2026-12-02T13:14:48.863Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "i7ilNqaTrYTzDDBYdmzqmEstxSgkR8Qjd2V03zYaWerD9GAvuZghFEXnKVSIYJ/OQ05VmXpYabcDc3M7XjKRCw=="
+  },
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:vHrLZrkq6m95mYBTObIoZITzBRdJW9u8rjhCNWMmS70=:",
+    "decision": "deny",
+    "reason": "nonce already seen",
+    "service": "email",
+    "prev_hash": "10162c5e800e738b3ac6909afedd1a70436ae486c372d4dd7a0358f47a2e6396",
+    "ts": "2026-12-02T13:14:48.870Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "q8KskqDX89LD+oJJmshBnhK27YAlkBKYPbrJVaFxNjIQkAMjWqJt0Cmm7oNFW4oxkZ/3r87w6GtS/0qCTMJmDg=="
+  },
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:vHrLZrkq6m95mYBTObIoZITzBRdJW9u8rjhCNWMmS70=:",
+    "decision": "deny",
+    "reason": "mandate names a different agent key",
+    "service": "email",
+    "prev_hash": "c77efcd9612afc6fbea5f09214c61001a32a3f364aa0f7579a58caaf3018db2a",
+    "ts": "2026-12-02T13:14:48.875Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "5+byPgW+DkkOuD1564OkvdyXYsOKhA4JDuGSeAoAC+4Q1XC//s6AY6tHUX/bgF2OUrLKTUJmWcMcljjLlPj4Bw=="
+  },
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:cxWDcEzCaEKH2Ox4HokJITNdSTZGGc5QefMnxLo84V0=:",
+    "decision": "deny",
+    "reason": "clause email.recipient_domain: recipient \"finance@northwind-accounting.com\" is outside allowed domain acme-customer.com",
+    "service": "email",
+    "prev_hash": "8bd1d2e7cc4bb058bc5b8b37f8b473a84dbcd2ffe0886bf3a83f2ce615a40889",
+    "ts": "2026-12-02T13:14:48.880Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "n6PEveWskZhqikyXOu+gRng7ZHF3qYwogO9zpvAK0tdvYat06rvPyEaGnLzVZ72XLA09TP2WLd17jCZ3w6o7CQ=="
+  },
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:8jBq5j+nmmVUqqB5XaN5G5yQIGynpcJX//lWw8s7D7M=:",
+    "decision": "allow",
+    "reason": "ok",
+    "service": "email",
+    "prev_hash": "8c8e67ba8a4a08ffed532d2f82e844d59ccc857be588545d0756a5b151d64c31",
+    "ts": "2026-12-02T13:14:49.044Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "PKlBKEa8gIrNM8X3QeahCmjHtSaZ6SEKe5M9BV/8KI742lppan19uTILLGVLFez1Ka8I3UiRN0qPd8UypvTwDQ=="
+  },
+  {
+    "mandate_digest": "none",
+    "request_digest": "sha-256=:dWATG1jplYExUzKWdsp3lj4tF8l/Qxz4+6FPnChuXns=:",
+    "decision": "revoke",
+    "reason": "revoked m-1",
+    "service": "email",
+    "prev_hash": "c31589f95a7eb3067262e73b286d21ba09bc51906a41c0ef93c1e5251087f2a4",
+    "ts": "2026-12-02T13:14:49.055Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "mGA6ne2kddRpag7sHJQmoVm08Jvflr9/GfUuWsqS9GKqGpEE+1IUpL/PaDQk8Y+dSscpGFBHF96Twzw+WPrcBg=="
+  },
+  {
+    "mandate_digest": "sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:",
+    "request_digest": "sha-256=:Zni/PC3TCE1LgUxXVnnQHR9L7CC88enYpOcndtv9als=:",
+    "decision": "deny",
+    "reason": "mandate revoked",
+    "service": "email",
+    "prev_hash": "cec06b92a64d8a64fe52e2056e8342789cfe0cc2ab5f76c1abae61e8789b13c1",
+    "ts": "2026-12-02T13:14:49.060Z",
+    "service_key": "3CiVuuWjthmiA5xFYqrEmWsU3x86cYv8HISQC7DHvxw",
+    "sig": "H/37y16nCqD5fHvmGwn5PxbQKYg6eLv6PNotXdxi59nLcGi70TeJkDoHosni3YcB+R2IbE/HrvosUbuKXIqVAQ=="
+  }
+]

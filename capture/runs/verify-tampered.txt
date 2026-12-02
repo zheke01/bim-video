@@ -1,0 +1,2 @@
+chain broken at receipt #6: bad signature
+exit=1

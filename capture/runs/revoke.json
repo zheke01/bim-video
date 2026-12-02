@@ -1,0 +1,34 @@
+{
+  "allowed": {
+    "status": 200,
+    "response": {
+      "sent": true,
+      "id": 1
+    },
+    "signature_base": "\"@method\": POST\n\"@target-uri\": http://localhost:4001/replies\n\"content-digest\": sha-256=:S0DgNRlRHMOtGZL7UT6PTVzDfVe5aq+QTItIRdtMc1E=:\n\"writ-mandate-digest\": sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-digest\" \"writ-mandate-digest\");created=1796217289;expires=1796217349;nonce=\"ODsRDiX328Cg5ZtA\";keyid=\"NkRyF6kSur0GVtpMTRyqSJlFYrMjxxqNO3vHaROz5Uw\""
+  },
+  "revoke": [
+    {
+      "service": "http://localhost:4001",
+      "status": 200,
+      "response": {
+        "revoked": true
+      }
+    },
+    {
+      "service": "http://localhost:4002",
+      "status": 200,
+      "response": {
+        "revoked": true
+      }
+    }
+  ],
+  "after_revoke": {
+    "status": 403,
+    "response": {
+      "decision": "deny",
+      "reason": "mandate revoked"
+    },
+    "signature_base": "\"@method\": POST\n\"@target-uri\": http://localhost:4001/replies\n\"content-digest\": sha-256=:uVTxxXX6DPYb6cylBcavDGuByo2q4UhQz8/DybFHTYc=:\n\"writ-mandate-digest\": sha-256=:lNSVe5/gSDCjSiGRf11a7M41BtJiyFCC851BpymPH9s=:\n\"@signature-params\": (\"@method\" \"@target-uri\" \"content-digest\" \"writ-mandate-digest\");created=1796217289;expires=1796217349;nonce=\"B0ye8pftaEaik0yi\";keyid=\"NkRyF6kSur0GVtpMTRyqSJlFYrMjxxqNO3vHaROz5Uw\""
+  }
+}

@@ -1,0 +1,5 @@
+compromised agent exports CRM: 403 deny clause crm.actions: action "export" not granted (granted: read)
+replayed request: 401 deny nonce already seen
+stolen mandate, attacker key: 403 deny mandate names a different agent key
+compromised agent emails outsider: 403 deny clause email.recipient_domain: recipient "finance@northwind-accounting.com" is outside allowed domain acme-customer.com
+exit=0

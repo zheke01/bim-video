@@ -1,0 +1,1 @@
+tampered receipt index 6 of 7 : reason "mandate revoked" -> "mandate revokeD"
