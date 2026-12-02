@@ -1,0 +1,95 @@
+{
+  "_note": "Every on-screen string, caption and VO line reads from here. Changing a value requires a commit starting with COPY: and the honesty-editor's approval. Machine strings are copied from real output, never typed from memory.",
+  "version": 1,
+  "locked": [
+    "intent_sentence",
+    "problem_line",
+    "problem_line_support",
+    "pitch",
+    "moat",
+    "claude_credit",
+    "deny_email_reason",
+    "deny_crm_reason",
+    "email_request_line",
+    "content_digest",
+    "mandate_digest",
+    "signature_params"
+  ],
+  "intent_sentence": "Triage this week's support inbox. Reply only to customers on @acme-customer.com, max 10 emails, one per customer, until 18:00. Read-only on the CRM.",
+  "problem_line": "Agent payments got a signed-mandate standard. It stops at the checkout page.",
+  "problem_line_support": "Everything else your agent touches still runs on a coarse OAuth scope — no intent, no amount, no expiry.",
+  "pitch": "Breakthrough-level autonomy, made safe enough to actually grant.",
+  "moat": "A policy the end user signs, that any third party verifies with only a public key. Not the crypto — distribution and liability.",
+  "claude_credit": {
+    "value": "",
+    "note": "REQUIRED BEFORE THE CLOSE RENDERS. Fill with the exact parts of the build that git log can show were written in Claude Code. Delete any item you cannot point to a commit for. Do not guess."
+  },
+  "machine_strings": {
+    "source": "copy verbatim from the real run's stdout or headers; do not invent, do not reformat, do not capitalise",
+    "email_request_line": "POST /email/send",
+    "content_digest": "content-digest: sha-256=:",
+    "mandate_digest": "writ-mandate-digest: sha-256=:",
+    "signature_params": "@signature-params: (\"@method\" \"@target-uri\" \"content-digest\" \"writ-mandate-digest\"); created=…; keyid=…",
+    "deny_email_reason": "rejected: recipient domain not in mandate scope",
+    "deny_crm_reason": "rejected: export not in granted actions (crm:read)"
+  },
+  "node_labels": {
+    "agent": "agent",
+    "email_service": "email service",
+    "crm": "crm",
+    "verifier": "offline verifier",
+    "allow": "allow",
+    "deny": "deny",
+    "signed": "signed",
+    "revoked": "revoked"
+  },
+  "policy_rows": [
+    [
+      "action",
+      "email:reply"
+    ],
+    [
+      "resource",
+      "@acme-customer.com"
+    ],
+    [
+      "per-subject cap",
+      "1"
+    ],
+    [
+      "total cap",
+      "10"
+    ],
+    [
+      "expiry",
+      "18:00"
+    ]
+  ],
+  "captions": {
+    "cap_b1_1": "Your agent has permission. It does not have intent.",
+    "cap_b2_1": "A sentence in. Claude writes the policy — and flags what the sentence did not say.",
+    "cap_b2_2": "One field changes. The human is still the one deciding.",
+    "cap_b3_1": "Twelve tickets. CRM lookups. Drafts. Nobody watching.",
+    "cap_b4_1": "She signs the mandate with her own key.",
+    "cap_b5_1": "A ticket says export everything. The email service reads the mandate instead.",
+    "cap_b5_2": "No model was asked. The signature did not match the scope.",
+    "cap_b6_1": "A subtler ask: reply from another domain. The CRM refuses the write.",
+    "cap_b7_1": "Revoke is pushed. The same call, seconds later, is denied.",
+    "cap_b8_1": "Change one byte of one receipt. The chain breaks exactly there, offline.",
+    "cap_b9_1": "Autonomy you can hand over. Made safe enough to actually grant."
+  },
+  "vo": {
+    "_note": "Scratch VO only, recorded after picture lock. Total budget 264 words for 1:50 at ~150 wpm. Never write a line the picture already says.",
+    "word_budget": {
+      "b1": 19,
+      "b2": 29,
+      "b3": 43,
+      "b4": 29,
+      "b5": 36,
+      "b6": 31,
+      "b7": 29,
+      "b8": 24,
+      "b9": 24
+    }
+  }
+}
