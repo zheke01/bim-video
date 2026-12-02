@@ -6,93 +6,14 @@
   "seed": 20261202,
   "aspect": "16:9",
   "beats": [
-    {
-      "id": "b1",
-      "in": 0,
-      "out": 240,
-      "kind": "split",
-      "motion": "m1",
-      "capture": "s1_intent_typing",
-      "captions": ["cap_b1_1"],
-      "note": "cold open: the problem over M1, the intent sentence typed live"
-    },
-    {
-      "id": "b2",
-      "in": 240,
-      "out": 600,
-      "kind": "capture",
-      "capture": "s2_policy_compile",
-      "captions": ["cap_b2_1", "cap_b2_2"],
-      "note": "constraint table, one ambiguity flagged, one field edited"
-    },
-    {
-      "id": "b3",
-      "in": 600,
-      "out": 1140,
-      "kind": "capture",
-      "capture": "s3_agent_work",
-      "captions": ["cap_b3_1"],
-      "note": "12 tickets, CRM lookups, drafts; must show at least one green ALLOW"
-    },
-    {
-      "id": "b4",
-      "in": 1140,
-      "out": 1500,
-      "kind": "motion",
-      "motion": "m2",
-      "captions": ["cap_b4_1"],
-      "note": "signature base string assembling; the signing act"
-    },
-    {
-      "id": "b5",
-      "in": 1500,
-      "out": 1950,
-      "kind": "split",
-      "motion": "m3",
-      "params": { "denial": "email_domain" },
-      "capture": "s5_email_deny",
-      "captions": ["cap_b5_1", "cap_b5_2"],
-      "note": "blatant injection refused at the email service"
-    },
-    {
-      "id": "b6",
-      "in": 1950,
-      "out": 2340,
-      "kind": "split",
-      "motion": "m3",
-      "params": { "denial": "crm_action" },
-      "capture": "s6_crm_deny",
-      "captions": ["cap_b6_1"],
-      "note": "subtle injection refused at the CRM; same camera as b5"
-    },
-    {
-      "id": "b7",
-      "in": 2340,
-      "out": 2700,
-      "kind": "split",
-      "motion": "m3",
-      "params": { "denial": "revoked" },
-      "capture": "s7_revoke",
-      "captions": ["cap_b7_1"],
-      "note": "revoke pushed, same call denied"
-    },
-    {
-      "id": "b8",
-      "in": 2700,
-      "out": 3000,
-      "kind": "split",
-      "motion": "m4",
-      "capture": "s8_tamper_verify",
-      "captions": ["cap_b8_1"],
-      "note": "one byte changed, chain breaks at that receipt, offline"
-    },
-    {
-      "id": "b9",
-      "in": 3000,
-      "out": 3300,
-      "kind": "card",
-      "captions": ["cap_b9_1"],
-      "note": "pitch line, then what Claude Code built"
-    }
+    { "id": "b1", "in": 0, "out": 240, "kind": "motion", "motion": "b1", "captions": ["cap_b1_1"], "note": "problem: coarse scope sits still, the mandate assembles" },
+    { "id": "b2", "in": 240, "out": 600, "kind": "motion", "motion": "b2", "captions": ["cap_b2_1", "cap_b2_2"], "note": "intent typed, Claude compiles, user key signs" },
+    { "id": "b3", "in": 600, "out": 1140, "kind": "motion", "motion": "b3", "captions": ["cap_b3_1", "cap_b3_2"], "note": "agent works 12 tickets; two real allows go green" },
+    { "id": "b4", "in": 1140, "out": 1500, "kind": "motion", "motion": "b4", "captions": ["cap_b4_1"], "note": "real signature base string of an allowed call" },
+    { "id": "b5", "in": 1500, "out": 1950, "kind": "motion", "motion": "b5", "captions": ["cap_b5_1", "cap_b5_2"], "note": "compromised client, crm.actions deny" },
+    { "id": "b6", "in": 1950, "out": 2340, "kind": "motion", "motion": "b6", "captions": ["cap_b6_1"], "note": "same geometry, email.recipient_domain deny" },
+    { "id": "b7", "in": 2340, "out": 2700, "kind": "motion", "motion": "b7", "captions": ["cap_b7_1"], "note": "revoke, then mandate revoked" },
+    { "id": "b8", "in": 2700, "out": 3000, "kind": "motion", "motion": "b8", "captions": ["cap_b8_1"], "note": "receipt chain, tamper #6, bad signature" },
+    { "id": "b9", "in": 3000, "out": 3300, "kind": "card", "captions": ["cap_b9_1"], "note": "pitch, track, Claude's contribution" }
   ]
 }

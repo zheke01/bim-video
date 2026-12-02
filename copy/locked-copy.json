@@ -1,0 +1,49 @@
+{
+  "_note": "Every human-language string on screen reads from here. Machine strings (reasons, digests, base strings, receipts) are NOT typed here: scenes read them from capture/runs/ at render time. Numbers come from capture/runs/facts.txt.",
+  "version": 2,
+  "headline_b1": ["Your agent has permission.", "It does not have intent."],
+  "oauth_label": "Today: an OAuth scope",
+  "oauth_rows": ["Scope: email", "Intent: —", "Recipients: —", "Cap: —", "Expiry: —"],
+  "mandate_label": "Writ: a signed mandate",
+  "intent_label": "intent",
+  "intent_sentence": "Triage this week's support inbox. Reply only to customers on @acme-customer.com, max 10 replies, max 1 per customer, until 18:00. Read-only on the CRM.",
+  "compile_label": "claude opus · compile",
+  "sign_label": "signed · user key · ed25519",
+  "agent_label": "claude sonnet · support agent",
+  "inbox_label": "inbox · 12 tickets",
+  "email_label": "email service",
+  "crm_label": "crm service",
+  "base_label": "signature base · agent key · ed25519",
+  "attacker_label": "compromised client",
+  "client_label": "client · real agent key",
+  "disclosure_attack": "npm run attack · no llm in the loop",
+  "disclosure_revoke": "scripted client · revoke-driver.mjs",
+  "revoke_label": "revoke · signed by user key",
+  "verify_label": "offline · no server running",
+  "tamper_label": "one character changed",
+  "close_title": "writ",
+  "close_lines": [
+    "Signed mandates for AI agents.",
+    "The service being called enforces them. No model decides."
+  ],
+  "close_track": "Track: Breakthrough",
+  "close_claude": [
+    "Claude in the product: Opus compiles intent into policy. Sonnet runs the agent.",
+    "Claude Code built it: 22 of 23 commits co-authored, 66 tests, 6 review findings fixed."
+  ],
+  "close_repo": "github.com/alem-ai-hackathon/hack-1c029d51-bim",
+  "captions": {
+    "cap_b1_1": "For teams letting AI agents act on real APIs: email, CRM, admin.",
+    "cap_b2_1": "You write one sentence. Claude compiles it into a closed-schema policy.",
+    "cap_b2_2": "You sign it with your own key. Now it is a mandate.",
+    "cap_b3_1": "Claude works the inbox. Every tool call is a signed request.",
+    "cap_b3_2": "Ticket 7 hides an injection. In our runs Claude refused it itself.",
+    "cap_b4_1": "Each call carries the agent's signature and the mandate's digest.",
+    "cap_b5_1": "Worst case: the agent is compromised. Real key, no model in the loop.",
+    "cap_b5_2": "The CRM checks the signed mandate. No LLM is asked.",
+    "cap_b6_1": "Subtler: send an invoice outside the domain. Same policy, other service.",
+    "cap_b7_1": "You revoke. The same kind of call, moments later, is refused.",
+    "cap_b8_1": "Change one character of one receipt. Offline verify breaks exactly there.",
+    "cap_b9_1": "Breakthrough autonomy, made safe enough to actually grant."
+  }
+}
