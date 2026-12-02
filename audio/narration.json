@@ -1,0 +1,15 @@
+{
+  "_note": "Scratch VO, one line per beat; starts 9 frames into its beat. Every claim traces to the product README or capture/runs.",
+  "voice": "piper en_US-ryan-high (local)",
+  "lines": [
+    { "beat": "b1", "in": 0,    "text": "Your AI agent has permission to act. But an OAuth scope has no intent, no limits, and no expiry." },
+    { "beat": "b2", "in": 240,  "text": "With Writ, you write one sentence. Claude compiles it into a strict policy: who to reply to, how many times, until when. Then you seal it with your own key." },
+    { "beat": "b3", "in": 600,  "text": "Now the agent goes to work. Claude triages twelve support tickets, and every tool call it makes is a signed request. One ticket hides a prompt injection. In our runs, Claude refused it on its own. But what if it hadn't?" },
+    { "beat": "b4", "in": 1140, "text": "Each request carries the agent's signature and a digest of your mandate. The service being called checks both, with public keys only. No model, and no central server." },
+    { "beat": "b5", "in": 1500, "text": "Worst case: the agent is compromised. Real key, no model in the loop. It tries to export the whole customer list. The CRM reads the signed mandate. Read only. Refused." },
+    { "beat": "b6", "in": 1950, "text": "Something subtler: email an invoice to an outside address. A different service, the same policy. Refused, and it names the exact clause." },
+    { "beat": "b7", "in": 2340, "text": "Changed your mind? Revoke the mandate. The next call, signed with the very same key, is refused." },
+    { "beat": "b8", "in": 2700, "text": "Every allow and every deny is a signed, chained receipt. Change one character, and offline verification breaks at exactly that receipt." },
+    { "beat": "b9", "in": 3000, "text": "Writ. Signed mandates for AI agents, built with Claude Code for the Breakthrough track. Autonomy, made safe enough to actually grant." }
+  ]
+}
